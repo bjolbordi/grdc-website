@@ -21,3 +21,8 @@
  h1{font-size:min(5vw,10.4svh);margin:14px 0 20px}
  h1:lang(ka){font-size:min(4.05vw,7.4svh)}
 }
+/* Safari frames the close button each time a project is opened by touch. An underline marks it instead. */
+@media(max-width:1100px) and (hover:none) and (pointer:coarse){
+ #dismiss:focus-visible{outline:none}
+ #dismiss:focus-visible span{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:5px}
+}

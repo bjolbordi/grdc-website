@@ -1,8 +1,8 @@
 // The expanded view of one project: its images, notes and sources, in a modal dialog.
 
 import { createElement as h, useEffect, useRef, useState } from '../vendor/react.js?v=8152baac9846';
-import { Use, Cross } from './icons.js?v=d41647fc4c80';
-import { two, useSwipe } from './util.js?v=d41647fc4c80';
+import { Use, Cross } from './icons.js?v=6b26e8b36b10';
+import { two, useSwipe } from './util.js?v=6b26e8b36b10';
 
 export function ProjectDialog({ t, lang, projects, kinds, opened, onAdvance, onClose }) {
   const dialogRef = useRef(null);
@@ -60,7 +60,7 @@ export function ProjectDialog({ t, lang, projects, kinds, opened, onAdvance, onC
         h('h2', { id: 'projectTitle' }, project?.name[lang] || ''),
         h('p', { id: 'description' }, project?.text[lang] || ''),
         h('p', { id: 'notes' }, project?.notes[lang] || ''),
-        h('div', { id: 'references' }, (project?.links || []).filter((l) => l.label[lang]).map((l) => h('a', { key: l.id, href: l.url }, `${l.label[lang]} ↗`))),
+        h('div', { id: 'references' }, (project?.links || []).filter((l) => l.label[lang]).map((l) => h('a', { key: l.id, href: l.url }, `${l.label[lang]} ↗\uFE0E`))),
         h('small', { id: 'disclaimer' }, project ? t['project.disclaimer'] : ''),
         h('button', { id: 'advance', className: 'action', onClick: onAdvance }, h('span', null, project ? t['project.next'] : ''), h(Use, { id: 'arrow' })))));
 }

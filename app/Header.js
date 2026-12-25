@@ -1,8 +1,8 @@
 // The top bar: logo, section links, language switch, and the menu button of narrow screens.
 
 import { createElement as h, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from '../vendor/react.js?v=8152baac9846';
-import { Use, NavIcon, Globe } from './icons.js?v=d41647fc4c80';
-import { Tr } from './lang.js?v=d41647fc4c80';
+import { Use, NavIcon, Globe } from './icons.js?v=6b26e8b36b10';
+import { Tr } from './lang.js?v=6b26e8b36b10';
 
 const COMPACT = '(max-width:760px)';
 const SECTIONS = ['company', 'projects', 'team', 'contact'];

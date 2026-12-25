@@ -2,7 +2,7 @@
 
 import { createElement as h } from '../vendor/react.js?v=8152baac9846';
 import { hydrateRoot } from '../vendor/react-dom-client.js?v=8152baac9846';
-import { App } from './App.js?v=d41647fc4c80';
+import { App } from './App.js?v=6b26e8b36b10';
 
 const data = JSON.parse(document.getElementById('grdc-data').textContent);
 hydrateRoot(document.getElementById('root'), h(App, { data, initialLang: document.documentElement.lang }), {

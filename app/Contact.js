@@ -2,9 +2,9 @@
 // it prepares a draft and hands it to the visitor's own mail program.
 
 import { createElement as h, useLayoutEffect, useRef, useState } from '../vendor/react.js?v=8152baac9846';
-import { Use } from './icons.js?v=d41647fc4c80';
-import { fill } from './util.js?v=d41647fc4c80';
-import { Tr } from './lang.js?v=d41647fc4c80';
+import { Use } from './icons.js?v=6b26e8b36b10';
+import { fill } from './util.js?v=6b26e8b36b10';
+import { Tr } from './lang.js?v=6b26e8b36b10';
 
 const FIELDS = ['sender', 'reply', 'message'];
 const LABEL = { sender: 'form.name', reply: 'form.email', message: 'form.message' };

@@ -6,13 +6,13 @@
 // it, so switching language needs no request.
 
 import { createElement as h, useEffect, useLayoutEffect, useRef, useState } from '../vendor/react.js?v=8152baac9846';
-import { Symbols } from './icons.js?v=d41647fc4c80';
-import { Header } from './Header.js?v=d41647fc4c80';
-import { Hero } from './Hero.js?v=d41647fc4c80';
-import { Company, Records, Projects, Team } from './Sections.js?v=d41647fc4c80';
-import { ProjectDialog } from './ProjectDialog.js?v=d41647fc4c80';
-import { Contact } from './Contact.js?v=d41647fc4c80';
-import { LangContext, Tr } from './lang.js?v=d41647fc4c80';
+import { Symbols } from './icons.js?v=6b26e8b36b10';
+import { Header } from './Header.js?v=6b26e8b36b10';
+import { Hero } from './Hero.js?v=6b26e8b36b10';
+import { Company, Records, Projects, Team } from './Sections.js?v=6b26e8b36b10';
+import { ProjectDialog } from './ProjectDialog.js?v=6b26e8b36b10';
+import { Contact } from './Contact.js?v=6b26e8b36b10';
+import { LangContext, Tr } from './lang.js?v=6b26e8b36b10';
 
 const ANCHORS = '#company,#records article,#projects .heading,#list article,#team,#contact';
 
