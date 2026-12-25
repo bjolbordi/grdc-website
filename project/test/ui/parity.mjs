@@ -120,8 +120,9 @@ if (edits.texts.length || edits.records.length) console.log(`Intended difference
 // The corrections for phones and tablets are made there too (web/app/mobile.css; no rule in it reaches a desktop window).
 const mobileCss = fs.readFileSync(path.join(config.root, 'web/app/mobile.css'), 'utf8');
 const design = await serveFolder(app.cfg.originalDir, (name, text) => (name === 'style.css' ? `${text}\n${mobileCss}`
-  // The opening picture's size hint for phones (web/app/util.js, HERO_SIZES).
-  : name !== 'content.js' ? text.replaceAll('(max-width:760px) 100vw, 55vw', HERO_SIZES)
+  // The opening picture's size hint for phones (web/app/util.js, HERO_SIZES), and the plain arrow:
+  // without U+FE0E an iPhone draws it as a blue emoji.
+  : name !== 'content.js' ? text.replaceAll('(max-width:760px) 100vw, 55vw', HERO_SIZES).replaceAll('↗', '↗\uFE0E')
   : edits.texts.reduce((s, [from, to]) => { if (!s.includes(from)) throw new Error('an edited text was not found in content.js'); return s.replaceAll(from, () => to); }, text)
     + edits.records.toReversed().map((i) => `\n;records.splice(${i}, 1);`).join('')));
 const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'grdc-chrome-'));

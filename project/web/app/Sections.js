@@ -21,7 +21,7 @@ export function Records({ lang, page, records }) {
       h('div', null,
         h('h3', null, r.title[lang]),
         h('p', null, r.body[lang]),
-        r.url ? h('a', { href: r.url }, `${r.source} ↗`) : null)))));
+        r.url ? h('a', { href: r.url }, `${r.source} ↗\uFE0E`) : null)))));
 }
 
 export function Projects({ t, lang, page, projects, kinds, onOpen }) {

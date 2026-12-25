@@ -60,7 +60,7 @@ export function ProjectDialog({ t, lang, projects, kinds, opened, onAdvance, onC
         h('h2', { id: 'projectTitle' }, project?.name[lang] || ''),
         h('p', { id: 'description' }, project?.text[lang] || ''),
         h('p', { id: 'notes' }, project?.notes[lang] || ''),
-        h('div', { id: 'references' }, (project?.links || []).filter((l) => l.label[lang]).map((l) => h('a', { key: l.id, href: l.url }, `${l.label[lang]} ↗`))),
+        h('div', { id: 'references' }, (project?.links || []).filter((l) => l.label[lang]).map((l) => h('a', { key: l.id, href: l.url }, `${l.label[lang]} ↗\uFE0E`))),
         h('small', { id: 'disclaimer' }, project ? t['project.disclaimer'] : ''),
         h('button', { id: 'advance', className: 'action', onClick: onAdvance }, h('span', null, project ? t['project.next'] : ''), h(Use, { id: 'arrow' })))));
 }
