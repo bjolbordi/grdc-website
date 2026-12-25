@@ -52,3 +52,17 @@ test('only the recorded texts and entries are edited; anything else is left to b
   assert.deepEqual(applyEdits(other, edits), { texts: [], records: [] });
   assert.equal(other.files['content.js'], 'changed');
 });
+
+test('mobile.css and the later corrections in premium.css cannot reach a desktop window', () => {
+  const read = (f) => fs.readFileSync(path.join(config.root, 'web/app', f), 'utf8');
+  const premium = read('premium.css');
+  for (const css of [read('mobile.css'), premium.slice(premium.indexOf('/* Phones and tablets: corrections'))]) {
+    let depth = 0, head = '';
+    const heads = [];
+    for (const c of css.replace(/\/\*[\s\S]*?\*\//g, '')) {
+      if (c === '{') { if (!depth++) heads.push(head.trim()); head = ''; } else if (c === '}') { depth--; head = ''; } else head += c;
+    }
+    assert.ok(heads.length >= 3);
+    for (const h of heads) assert.ok(/^@media/.test(h) && Number(/max-width:(\d+)px/.exec(h)?.[1]) <= 1100, h);
+  }
+});

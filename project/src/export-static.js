@@ -100,7 +100,7 @@ try {
       body = js;
     }
     if (url.endsWith('.jpg')) body = plainJpeg(body);
-    if (url === '/app/app.css') body = `${body}\n/* Showcase copy: the letter form is off. */\n#letter :disabled{opacity:.45;cursor:not-allowed}\n#letter .action:disabled:hover{background:var(--paper)}\n`;
+    if (url === '/app/app.css') body = `${body}\n/* Showcase copy: the letter form is off. */\n#letter :disabled{opacity:.45;cursor:not-allowed}\n#letter .action:disabled:hover{background:var(--paper)}\n@media(max-width:960px){#letter .action:disabled{opacity:1;background:transparent;color:#c8cfc9;border:1px solid #84928c}#letter .action:disabled svg{color:inherit}}\n`;
     write(url.slice(1), body);
   }
   write('.nojekyll', '');

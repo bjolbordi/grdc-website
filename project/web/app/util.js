@@ -11,7 +11,8 @@ export const fill = (template, vars = {}) => String(template ?? '').replace(/\{(
 // "42% 49%" for an image with a focus point, "center" otherwise.
 export const focusOf = (image) => image?.focus || 'center';
 
-export const HERO_SIZES = '(max-width:760px) 100vw, 55vw';
+// A little under the full width: a phone with a very dense screen then takes the 1140-pixel file, not the desktop one of twice the weight.
+export const HERO_SIZES = '(max-width:760px) 88vw, 55vw';
 export const LIST_SIZES = '(max-width:760px) 90vw, 32vw';
 
 // The two widths of a photo, when a smaller copy exists.

@@ -110,7 +110,8 @@ export function registerSite(app, vendor) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 ${headHtml(seoData)}
 <link rel="stylesheet" href="/static/style.css?v=${designVersion()}">
-<link rel="stylesheet" href="/app/app.css?v=${bundle.version}">${premium ? `\n<link rel="stylesheet" href="/app/premium.css?v=${bundle.version}">` : ''}
+<link rel="stylesheet" href="/app/app.css?v=${bundle.version}">
+<link rel="stylesheet" href="/app/mobile.css?v=${bundle.version}">${premium ? `\n<link rel="stylesheet" href="/app/premium.css?v=${bundle.version}">` : ''}
 ${bundle.preload.map((u) => `<link rel="modulepreload" href="${esc(u)}">`).join('\n')}
 <script type="module" src="${esc(bundle.entry)}"></script>
 </head><body id="top"><div id="root">${body}</div>

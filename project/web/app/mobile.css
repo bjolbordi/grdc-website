@@ -1,0 +1,23 @@
+/* Phones and tablets only: small corrections over the design's style.css, for both looks.
+   Every rule sits in a query that no desktop window matches (test/design.test.js checks this),
+   and test/ui/parity.mjs adds this file to the hand-built page before comparing the two. */
+
+@media(max-width:960px){
+ .label,#number,#number:lang(ka){font-size:12px}
+ /* Room for a finger. */
+ .logo,#email{min-height:44px}
+ #email{display:inline-flex;align-items:center}
+}
+@media(max-width:380px){
+ .intro .label:lang(en){font-size:11px;letter-spacing:0}
+}
+@media(min-width:761px) and (max-width:960px){
+ .label:lang(en){letter-spacing:.07em}
+ .intro .label{padding-right:16px}
+}
+/* A phone on its side: the opening fits one screen. */
+@media(max-height:500px) and (min-width:761px) and (max-width:960px){
+ .intro{min-height:calc(100svh - 61px);padding-block:24px}
+ h1{font-size:min(5vw,10.4svh);margin:14px 0 20px}
+ h1:lang(ka){font-size:min(4.05vw,7.4svh)}
+}

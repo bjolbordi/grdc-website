@@ -14,6 +14,7 @@ import path from 'node:path';
 import { launch } from './cdp.mjs';
 import { startApp, serveFolder, decodePng, diffPixels } from '../helpers.mjs';
 import { config } from '../../src/config.js';
+import { HERO_SIZES } from '../../web/app/util.js';
 import { applyEdits, hasOriginals, readDesign } from '../../src/seed/extract.js';
 
 const shotsAt = process.argv.indexOf('--shots');
@@ -116,7 +117,11 @@ const app = await startApp();
 // The intended differences (src/seed/data/edits.json) are made on the hand-built side too, so everything else must match exactly.
 const edits = applyEdits(readDesign());
 if (edits.texts.length || edits.records.length) console.log(`Intended differences applied to the hand-built side: ${edits.texts.length} texts, ${edits.records.length} chronology entry.`);
-const design = await serveFolder(app.cfg.originalDir, (name, text) => (name !== 'content.js' ? text
+// The corrections for phones and tablets are made there too (web/app/mobile.css; no rule in it reaches a desktop window).
+const mobileCss = fs.readFileSync(path.join(config.root, 'web/app/mobile.css'), 'utf8');
+const design = await serveFolder(app.cfg.originalDir, (name, text) => (name === 'style.css' ? `${text}\n${mobileCss}`
+  // The opening picture's size hint for phones (web/app/util.js, HERO_SIZES).
+  : name !== 'content.js' ? text.replaceAll('(max-width:760px) 100vw, 55vw', HERO_SIZES)
   : edits.texts.reduce((s, [from, to]) => { if (!s.includes(from)) throw new Error('an edited text was not found in content.js'); return s.replaceAll(from, () => to); }, text)
     + edits.records.toReversed().map((i) => `\n;records.splice(${i}, 1);`).join('')));
 const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'grdc-chrome-'));
