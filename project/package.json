@@ -1,0 +1,24 @@
+{
+  "name": "grdc",
+  "private": true,
+  "version": "0.1.0",
+  "description": "GRDC company site: React pages rendered on the server, admin and content backend. The only npm packages are react and react-dom.",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server/main.js",
+    "preview": "node --disable-warning=ExperimentalWarning src/server/preview.js",
+    "seed": "node --disable-warning=ExperimentalWarning src/seed/seed.js",
+    "password": "node --disable-warning=ExperimentalWarning src/db/password.js",
+    "backup": "node --disable-warning=ExperimentalWarning src/db/backup.js",
+    "drift": "node --disable-warning=ExperimentalWarning src/seed/extract.js --check",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.js\"",
+    "test:ui": "node --disable-warning=ExperimentalWarning test/ui/run.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

@@ -1,0 +1,63 @@
+// Line icons, drawn from one path each. Decorative: the text beside an icon carries the meaning,
+// and a button made of an icon alone names itself (see Button).
+
+import { createElement as h } from 'react';
+
+const ICONS = {
+  home: 'M3 10.5 12 3l9 7.5M5.5 9v11h13V9M10 20v-6h4v6',
+  store: 'M4 9l1.2-5h13.6L20 9M4 9h16M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9M5.5 11.5V20h13v-8.5M10 20v-5h4v5',
+  tag: 'M3 12V4h8l10 10-8 8L3 12ZM7.5 8h.01',
+  layers: 'm12 3 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17.5l9 5 9-5',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3.5 2',
+  bell: 'M6 16V10a6 6 0 0 1 12 0v6l2 2H4l2-2ZM10 21h4',
+  file: 'M6 3h8l4 4v14H6V3ZM14 3v4h4M9 12h6M9 16h6',
+  news: 'M4 5h13v14H6a2 2 0 0 1-2-2V5ZM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5',
+  image: 'M4 5h16v14H4V5ZM4 15l4.5-4.5 4 4L15 12l5 5M15.5 9h.01',
+  photo: 'M4 5h16v14H4V5ZM4 15l4.5-4.5 4 4L15 12l5 5M15.5 9h.01',
+  redirect: 'M4 7h11a4 4 0 0 1 0 8H8M11 12l-3 3 3 3',
+  mail: 'M3 6h18v12H3V6ZM3 7l9 6 9-6',
+  pin: 'M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11ZM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
+  gear: 'M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM19 12l2-1.5-2-3.5-2.4.8-1.6-1L14.5 4h-5L9 6.8l-1.6 1L5 7 3 10.5 5 12l-2 1.5L5 17l2.4-.8 1.6 1 .5 2.8h5l.5-2.8 1.6-1 2.4.8 2-3.5-2-1.5Z',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  users: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14.5a6 6 0 0 1 3.5 5.5',
+  history: 'M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4M12 8v4.5l3 1.5',
+  globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.500 5.5 12 3Z',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-4-4',
+  plus: 'M12 5v14M5 12h14',
+  check: 'm5 12.5 4.5 4.5L19 7.500',
+  x: 'M6 6l12 12M18 6 6 18',
+  chevDown: 'm6 9 6 6 6-6',
+  chevRight: 'm9 6 6 6-6 6',
+  chevLeft: 'm15 6-6 6 6 6',
+  up: 'm6 14 6-6 6 6',
+  down: 'm6 10 6 6 6-6',
+  dots: 'M5 12h.01M12 12h.01M19 12h.01',
+  trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6',
+  copy: 'M9 9h11v11H9V9ZM5 15H4V4h11v1',
+  eye: 'M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7-10-7-10-7ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
+  upload: 'M12 16V4M7 9l5-5 5 5M4 17v3h16v-3',
+  edit: 'M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.500l4 4',
+  alert: 'M12 3 2 20h20L12 3ZM12 10v4.500M12 17.500h.01',
+  info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 11v5M12 8h.01',
+  external: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
+  lock: 'M6 11h12v9H6v-9ZM8.500 11V8a3.500 3.500 0 0 1 7 0v3',
+  logout: 'M15 4h5v16h-5M10 8l-4 4 4 4M6 12h10',
+  translate: 'M4 6h9M8.500 4v2M6 6c.5 3 2.500 5.500 6 7M11 6c-.5 3-2.500 5.500-6 7M13 20l4-9 4 9M14.500 17h5',
+  text: 'M5 6h14M5 11h14M5 16h9',
+  shield: 'M12 3 4.500 6v6c0 4.500 3 7.500 7.500 9 4.500-1.500 7.500-4.500 7.500-9V6L12 3ZM9 12l2 2 4-4',
+  filter: 'M4 6h16M7 12h10M10 18h4',
+  save: 'M5 4h11l3 3v13H5V4ZM8 4v5h7V4M8 20v-6h8v6',
+  calendar: 'M4 6h16v14H4V6ZM4 10h16M8 3v4M16 3v4',
+  bolt: 'M13 3 5 13.500h6L10 21l8-10.500h-6L13 3Z',
+  star: 'm12 3.500 2.600 5.300 5.900.9-4.300 4.100 1 5.800-5.200-2.700-5.200 2.700 1-5.800-4.300-4.100 5.900-.9L12 3.500Z',
+  undo: 'M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10h-3',
+  columns: 'M4 5h16v14H4V5ZM12 5v14',
+  download: 'M12 4v12M7 11l5 5 5-5M4 20h16',
+};
+
+export function Icon({ name, size = 18 }) {
+  return h('svg', {
+    viewBox: '0 0 24 24', width: size, height: size, fill: 'none', stroke: 'currentColor', strokeWidth: 1.8,
+    strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+  }, h('path', { d: ICONS[name] || ICONS.file }));
+}

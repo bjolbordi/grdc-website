@@ -1,0 +1,29 @@
+.DS_Store
+node_modules/
+*.log
+*.tmp
+.env
+.env.*
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.pem
+*.key
+dev-accounts.json
+/project/data/
+/project/backups/
+/project/preview-static/
+/project/docs/before-*/
+/proof/
+
+# The hand-built page as first delivered stays on the working computer.
+# Its copy for the repository is in original/ (one text shortened, see .github/README.md).
+/README.md
+/art.js
+/content.js
+/index.html
+/site.js
+/style.css
+/photos/
+/mobile/

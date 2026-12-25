@@ -1,0 +1,26 @@
+{
+ "about": "Intended differences between the site and the hand-built page as first delivered. A delivered text is recorded only by its SHA-256, next to the wording used here.",
+ "files": {
+  "content.js": {
+   "delivered": "3085f827ecb4783f92353a4b12e87653a18e533f708d304c159953ca5663ef44",
+   "kept": "e05f7a68fdea5e64d82cc2a62694d7b5192704e0ab2e2df42ca12dd2bc1028b0"
+  },
+  "README.md": {
+   "delivered": "1c5d3aff849d4bb2520d7d821bca5408a77a19d29ac9187742f3d073337c9169",
+   "kept": "774ea422a488afc037d516855c6d7f6bc770921a04fe9bd87c100a8b79aa756d"
+  }
+ },
+ "removedRecords": [
+  "39c2dbf5037a433a763f5421f089af200b9ec4be7d1b3c6e25a980a24609bfab"
+ ],
+ "texts": {
+  "50e96ec0aa2a0564e85f7d9b83a77dd51ce1ba293f5e4781a60be4b6c378cf1a": "The company names EBRD, IFC, FMO and Citi among its past partners. Its published portfolio ranges from the shopping centre at Tbilisi’s railway station to mountain sites near Bakuriani.",
+  "a061ec74b40eb4a8e68401513c286f5aaa5367793411c58bd6e6cb412f975f7b": "კომპანიის ცნობით, მისი პარტნიორები სხვადასხვა დროს იყვნენ EBRD, IFC, FMO და Citi. მის მიერ გამოქვეყნებულ პორტფელში შედის როგორც თბილისის რკინიგზის სადგურის სავაჭრო ცენტრი, ისე ბაკურიანის მიმდებარე მთიანი ტერიტორიები.",
+  "5a9d4618f35cfc0e63388c838ae08fa4ed63179fd819d2ae04e673cf6460e23c": "GRDC’s website lists the following team members. Their current roles await confirmation.",
+  "32308e6341365fda4a46a38eacb720b41540d8225ae9c3c2387f904dea197dce": "ქვემოთ ჩამოთვლილი პირები კომპანიის ვებგვერდზე არიან წარმოდგენილი. მათი ამჟამინდელი თანამდებობები დასაზუსტებელია.",
+  "94611404063a1b724e9d97731b5a9b5f4b3aae7b2c860b37e01299a3bee1f189": "In October 2026, BMG reported plans for GRDC to renovate Tbilisi Central, including passenger facilities. The reported target was 2027. Completion remains unverified.",
+  "a32f14be1aa79f1abc34f151fa71ca2434bd1a202a79d277e08dd9ee5097ec8a": "2026 წლის ოქტომბერში BMG იუწყებოდა, რომ GRDC „თბილისი ცენტრალის“ განახლებას გეგმავდა. პროექტი მგზავრთა მომსახურების სივრცეებსაც მოიცავდა. სამუშაოების დასრულება 2027 წლისთვის იყო დაგეგმილი. ფაქტობრივი დასრულება დაუდასტურებელია.",
+  "5b739aab78663d4174cf92a76275b7db835a8729eaef0a9f9ad0e962f810bedc": "The undated site record places the land about 8 km from central Tbilisi. It lists 209,500 m². The image appears to be a rendering.",
+  "763dbfd20deacf4b77676291307f0f69c5ba8642d34258c0fe8aa01e495abf33": "საარქივო აღწერით, ნაკვეთი თბილისის ცენტრიდან დაახლოებით 8 კილომეტრშია. მითითებულია 209 500 მ² ფართობი. გამოსახულება სავარაუდოდ ვიზუალიზაციაა."
+ }
+}
