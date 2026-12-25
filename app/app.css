@@ -1,0 +1,13 @@
+/* The page is drawn by React inside this element. It takes no box of its own,
+   so the layout rules of style.css apply exactly as they do to the plain page. */
+#root{display:contents}
+
+/* The "no such page" page. */
+.lost{padding:12vw var(--pad);min-height:70vh}
+.lost h1{margin:28px 0 24px}
+.lost p{max-width:48ch;margin-bottom:28px}
+.lost .cta{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:5px}
+
+/* Showcase copy: the letter form is off. */
+#letter :disabled{opacity:.45;cursor:not-allowed}
+#letter .action:disabled:hover{background:var(--paper)}
