@@ -1,8 +1,8 @@
 // The expanded view of one project: its images, notes and sources, in a modal dialog.
 
 import { createElement as h, useEffect, useRef, useState } from '../vendor/react.js?v=8152baac9846';
-import { Use, Cross } from './icons.js?v=ad7c0f04cc0c';
-import { two, useSwipe } from './util.js?v=ad7c0f04cc0c';
+import { Use, Cross } from './icons.js?v=d41647fc4c80';
+import { two, useSwipe } from './util.js?v=d41647fc4c80';
 
 export function ProjectDialog({ t, lang, projects, kinds, opened, onAdvance, onClose }) {
   const dialogRef = useRef(null);

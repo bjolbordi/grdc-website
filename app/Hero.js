@@ -1,9 +1,9 @@
 // The opening: company name on the left, the gallery of featured projects on the right.
 
 import { createElement as h, Fragment, useRef, useState } from '../vendor/react.js?v=8152baac9846';
-import { Use } from './icons.js?v=ad7c0f04cc0c';
-import { two, focusOf, srcSetOf, useSwipe, HERO_SIZES } from './util.js?v=ad7c0f04cc0c';
-import { Tr, langKey } from './lang.js?v=ad7c0f04cc0c';
+import { Use } from './icons.js?v=d41647fc4c80';
+import { two, focusOf, srcSetOf, useSwipe, HERO_SIZES } from './util.js?v=d41647fc4c80';
+import { Tr, langKey } from './lang.js?v=d41647fc4c80';
 
 // One line of the heading. A word between *asterisks* is set in italics; the last line is underlined.
 // `lead` is the space that separates a line from the break before it.

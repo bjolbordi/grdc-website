@@ -130,3 +130,32 @@ dialog::backdrop{background:#06100dd9;-webkit-backdrop-filter:blur(6px);backdrop
 }
 @keyframes rise{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
 @keyframes arrive{from{opacity:.2;transform:scale(1.07)}14%{opacity:1}to{opacity:1;transform:scale(1)}}
+
+/* Phones and tablets: corrections after the review of 25 December 2026. */
+@media(max-width:760px){
+ #people li{column-gap:18px}
+}
+@media(max-width:1100px){
+ /* It slid over the portraits below it. */
+ #team .label{position:static}
+}
+/* A tablet held upright: the picture keeps its shape instead of filling the whole height. */
+@media(min-width:761px) and (max-width:1100px) and (orientation:portrait){
+ .hero{height:72vw;min-height:0;max-height:none}
+ h1:lang(ka){font-size:4vw}
+}
+/* A phone on its side: the opening fits one screen. */
+@media(max-height:500px) and (min-width:761px) and (max-width:960px){
+ :root{--head:60px}
+ .hero{height:auto;min-height:calc(100svh - var(--head));max-height:none}
+ .intro{padding-block:18px;min-height:0}
+ h1{font-size:min(4.6vw,10svh);margin:14px 0 20px}
+ h1:lang(ka){font-size:min(3.4vw,7svh);margin-bottom:20px}
+ .cta{height:48px}
+}
+/* Tall blocks on a small screen stayed pale until half read: finish the fade after a short scroll. */
+@media(max-width:1100px) and (prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()){
+  .lead,.columns,#timeline article,.heading,#list article>figure,#list article>div,#people li{animation-range:entry 0px entry 110px}
+ }
+}

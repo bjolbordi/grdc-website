@@ -1,9 +1,9 @@
 // The body of the page: company, chronology, project list and team.
 
 import { createElement as h } from '../vendor/react.js?v=8152baac9846';
-import { Use, ProjectIcon } from './icons.js?v=ad7c0f04cc0c';
-import { focusOf, srcSetOf, LIST_SIZES } from './util.js?v=ad7c0f04cc0c';
-import { Tr, langKey } from './lang.js?v=ad7c0f04cc0c';
+import { Use, ProjectIcon } from './icons.js?v=d41647fc4c80';
+import { focusOf, srcSetOf, LIST_SIZES } from './util.js?v=d41647fc4c80';
+import { Tr, langKey } from './lang.js?v=d41647fc4c80';
 
 export function Company({ t, page }) {
   return h('section', { className: 'block', id: 'company' },

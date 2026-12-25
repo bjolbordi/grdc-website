@@ -11,3 +11,4 @@
 /* Showcase copy: the letter form is off. */
 #letter :disabled{opacity:.45;cursor:not-allowed}
 #letter .action:disabled:hover{background:var(--paper)}
+@media(max-width:960px){#letter .action:disabled{opacity:1;background:transparent;color:#c8cfc9;border:1px solid #84928c}#letter .action:disabled svg{color:inherit}}
